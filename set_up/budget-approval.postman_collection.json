@@ -1,0 +1,291 @@
+{
+	"info": {
+		"_postman_id": "4dd54886-deb3-43df-94e2-e8492b2159aa",
+		"name": "budget-approval",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "29314676"
+	},
+	"item": [
+		{
+			"name": "Manger Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"admin@budget.com\",\r\n    \"password\": \"password\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "User Login",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"email\": \"admin@budget.com\",\r\n    \"password\": \"password\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/login",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"login"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Authenticated Test API",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/test",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"test"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BA Request",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyQGJ1ZGdldC5jb20iLCJyb2xlIjoiVVNFUiIsInVzZXJJZCI6ImE3ZGU2NTgwLTgyNGQtMTFmMC05Yjg0LTI4MDBhZjkyYTFhYSIsImlhdCI6MTc1NjE5ODM5NCwiZXhwIjoxNzU2MjAxOTk0fQ.yhraKBHh-sK0zeJyIJuimcEEgEoWqK6uSXRiJlBNstA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"departmentPk\": \"e51895bd-824c-11f0-9b84-2800af92a1aa\",\r\n    \"requestBudget\":1000,\r\n    \"purpose\": \"Team outing\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/budget-request",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"budget-request"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BA Approve",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyQGJ1ZGdldC5jb20iLCJyb2xlIjoiVVNFUiIsInVzZXJJZCI6ImE3ZGU2NTgwLTgyNGQtMTFmMC05Yjg0LTI4MDBhZjkyYTFhYSIsImlhdCI6MTc1NjE5ODM5NCwiZXhwIjoxNzU2MjAxOTk0fQ.yhraKBHh-sK0zeJyIJuimcEEgEoWqK6uSXRiJlBNstA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"departmentPk\": \"e51895bd-824c-11f0-9b84-2800af92a1aa\",\r\n    \"requestBudget\":1000,\r\n    \"purpose\": \"Team outing\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/budget-request/4028e91898e5f1ad0198e5f1c3430000/approve",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"budget-request",
+						"4028e91898e5f1ad0198e5f1c3430000",
+						"approve"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BA Pending",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyQGJ1ZGdldC5jb20iLCJyb2xlIjoiVVNFUiIsInVzZXJJZCI6ImE3ZGU2NTgwLTgyNGQtMTFmMC05Yjg0LTI4MDBhZjkyYTFhYSIsImlhdCI6MTc1NjE5ODM5NCwiZXhwIjoxNzU2MjAxOTk0fQ.yhraKBHh-sK0zeJyIJuimcEEgEoWqK6uSXRiJlBNstA",
+							"type": "string"
+						}
+					]
+				},
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"departmentPk\": \"e51895bd-824c-11f0-9b84-2800af92a1aa\",\r\n    \"requestBudget\":1000,\r\n    \"purpose\": \"Team outing\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "http://localhost:8080/api/budget-request/4028e91898e5f1ad0198e5f1c3430000/approve",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"budget-request",
+						"4028e91898e5f1ad0198e5f1c3430000",
+						"approve"
+					],
+					"query": [
+						{
+							"key": "",
+							"value": null,
+							"disabled": true
+						}
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "BA Pending List",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyQGJ1ZGdldC5jb20iLCJyb2xlIjoiVVNFUiIsInVzZXJJZCI6ImE3ZGU2NTgwLTgyNGQtMTFmMC05Yjg0LTI4MDBhZjkyYTFhYSIsImlhdCI6MTc1NjIwNTQxNSwiZXhwIjoxNzU2MjA5MDE1fQ.Hcgy2dfVMzWa31HcAId6sgaJFGNzoCWKsvWWxS8lcrc",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/budget-request/pending",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"api",
+						"budget-request",
+						"pending"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Audit Log",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "eyJhbGciOiJIUzI1NiJ9.eyJzdWIiOiJ1c2VyQGJ1ZGdldC5jb20iLCJyb2xlIjoiVVNFUiIsInVzZXJJZCI6ImE3ZGU2NTgwLTgyNGQtMTFmMC05Yjg0LTI4MDBhZjkyYTFhYSIsImlhdCI6MTc1NjIwODA4NSwiZXhwIjoxNzU2MjExNjg1fQ.pYFuYw5kkoCDlsh38fjC0euvx-32FUBJ0n2mvCLM5O0",
+							"type": "string"
+						}
+					]
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "http://localhost:8080/api/audit-logs?entityType=BUDGET_REQUEST",
+					"protocol": "http",
+					"host": [
+						"localhost"
+					],
+					"port": "8080",
+					"path": [
+						"",
+						"api",
+						"audit-logs"
+					],
+					"query": [
+						{
+							"key": "entityType",
+							"value": "BUDGET_REQUEST"
+						}
+					]
+				}
+			},
+			"response": []
+		}
+	]
+}

@@ -8,7 +8,7 @@ class Audit {
     String auditPk = UUID.randomUUID().toString()
     String changedBy
     Date changeOn
-    Action action
+    EntityType entityType
     String departmentPk
     Integer oldValue
     Integer newValue
@@ -21,7 +21,7 @@ class Audit {
         auditPk column: "audit_pk", sqlType: "varchar(36)"
         changedBy column: "changed_by"
         changeOn column: "change_on"
-        action column: "action", enumType: "string"
+        entityType column: "entity_type", enumType: "string"
         departmentPk column: "department_pk"
         oldValue column: "old_value"
         newValue column: "new_value"
@@ -31,14 +31,14 @@ class Audit {
     static constraints = {
         changedBy nullable: false, maxSize: 36
         changeOn nullable: false
-        action nullable: false
+        entityType nullable: false
         departmentPk nullable: false, maxSize: 36
         oldValue nullable: false
         newValue nullable: false
         status nullable: false, maxSize: 5
     }
 
-    enum Action {
-        BUDGET_REQUEST, BUDGET_APPROVAL
+    enum EntityType {
+        BUDGET_REQUEST, CAPEX, OPEX
     }
 }
